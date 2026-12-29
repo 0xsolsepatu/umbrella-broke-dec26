@@ -1,19 +1,19 @@
-"""One-sentence excuse from an umbrella that flipped in a downpour."""
+"""Emit the umbrella's one-sentence resignation excuse."""
 
-from pathlib import Path
+import pathlib
 
-ENTRY = (
-    "You checked the weather app, saw 90% rain, and still wore suede "
-    "shoes and a white interview shirt, so I flipped to make sure at "
-    "least one of us was dressed for the consequences."
+EXCUSE = (
+    "I didn't break, I flipped and resigned in that crosswalk gust: "
+    "you saw 90% rain, wore suede shoes and a white interview shirt, "
+    "and still "
+    "expected me to be the only adult in the outfit."
 )
 
 
-def main() -> None:
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(ENTRY + "\n", encoding="utf-8")
+def write_entry() -> None:
+    destination = pathlib.Path("/output") / "entry.txt"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(EXCUSE + "\n", encoding="utf-8")
 
 
-if __name__ == "__main__":
-    main()
+write_entry()
